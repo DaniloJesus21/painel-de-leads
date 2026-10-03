@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    @apply bg-background font-sans text-body-md text-on-surface antialiased;
+    overscroll-behavior: none;
+  }
+  input[type="datetime-local"],
+  input[type="date"] {
+    min-height: 2.5rem;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

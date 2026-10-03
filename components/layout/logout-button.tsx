@@ -1,0 +1,29 @@
+"use client";
+
+import { LogOut } from "lucide-react";
+import { sair } from "@/lib/actions/auth";
+import { cn } from "@/lib/utils";
+
+export function LogoutButton({
+  className,
+  mostrarTexto = true,
+}: {
+  className?: string;
+  mostrarTexto?: boolean;
+}) {
+  return (
+    <form action={sair}>
+      <button
+        type="submit"
+        aria-label="Sair"
+        className={cn(
+          "flex items-center gap-space-xs rounded-lg px-space-sm py-1 text-label-sm text-secondary transition-colors hover:bg-error-container hover:text-error",
+          className,
+        )}
+      >
+        <LogOut size={16} />
+        {mostrarTexto && <span>Sair</span>}
+      </button>
+    </form>
+  );
+}
