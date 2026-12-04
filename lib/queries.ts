@@ -1,5 +1,7 @@
 import "server-only";
 import { DIAS_ALERTA_SEM_RESPOSTA } from "@/lib/config";
+import * as demo from "@/lib/demo/consultas";
+import { isDemo, USUARIO_DEMO } from "@/lib/demo/sessao";
 import { createClient } from "@/lib/supabase/server";
 import type {
   Contato,
@@ -14,6 +16,7 @@ export type ReuniaoComLead = Reuniao & {
 };
 
 export async function getUsuario() {
+  if (isDemo()) return USUARIO_DEMO;
   const supabase = createClient();
   const {
     data: { user },
@@ -30,6 +33,7 @@ export async function getLeadsLista(filtros: {
   status?: string;
   nicho?: string;
 }): Promise<LeadResumo[]> {
+  if (isDemo()) return demo.getLeadsLista(filtros);
   const supabase = createClient();
   let query = supabase
     .from("leads")
@@ -49,6 +53,7 @@ export async function getLeadsLista(filtros: {
 }
 
 export async function getNichos(): Promise<string[]> {
+  if (isDemo()) return demo.getNichos();
   const supabase = createClient();
   const { data, error } = await supabase.from("leads").select("nicho");
   if (error) throw new Error(error.message);
@@ -58,6 +63,7 @@ export async function getNichos(): Promise<string[]> {
 }
 
 export async function getLeadsOpcoes(): Promise<Pick<Lead, "id" | "nome">[]> {
+  if (isDemo()) return demo.getLeadsOpcoes();
   const supabase = createClient();
   const { data, error } = await supabase
     .from("leads")
@@ -68,6 +74,7 @@ export async function getLeadsOpcoes(): Promise<Pick<Lead, "id" | "nome">[]> {
 }
 
 export async function getLead(id: string): Promise<Lead | null> {
+  if (isDemo()) return demo.getLead(id);
   const supabase = createClient();
   const { data, error } = await supabase
     .from("leads")
@@ -79,6 +86,7 @@ export async function getLead(id: string): Promise<Lead | null> {
 }
 
 export async function getContatos(leadId: string): Promise<Contato[]> {
+  if (isDemo()) return demo.getContatos(leadId);
   const supabase = createClient();
   const { data, error } = await supabase
     .from("contatos")
@@ -90,6 +98,7 @@ export async function getContatos(leadId: string): Promise<Contato[]> {
 }
 
 export async function getReunioesDoLead(leadId: string): Promise<Reuniao[]> {
+  if (isDemo()) return demo.getReunioesDoLead(leadId);
   const supabase = createClient();
   const { data, error } = await supabase
     .from("reunioes")
@@ -105,6 +114,7 @@ export async function getReunioesPeriodo(
   fim: Date,
   apenasAgendadas = false,
 ): Promise<ReuniaoComLead[]> {
+  if (isDemo()) return demo.getReunioesPeriodo(inicio, fim, apenasAgendadas);
   const supabase = createClient();
   let query = supabase
     .from("reunioes")
@@ -127,6 +137,7 @@ export type LeadParado = {
 };
 
 export async function getLeadsParados(): Promise<LeadParado[]> {
+  if (isDemo()) return demo.getLeadsParados();
   const supabase = createClient();
   const corte = new Date(
     Date.now() - DIAS_ALERTA_SEM_RESPOSTA * 86_400_000,
@@ -165,6 +176,7 @@ export type LeadFinanceiro = Pick<
 >;
 
 export async function getLeadsParaGraficos(): Promise<LeadFinanceiro[]> {
+  if (isDemo()) return demo.getLeadsParaGraficos();
   const supabase = createClient();
   const { data, error } = await supabase
     .from("leads")

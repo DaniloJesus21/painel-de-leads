@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { Logo } from "@/components/layout/logo";
 import { LogoutButton } from "@/components/layout/logout-button";
 import { BottomNav, SidebarLinks } from "@/components/layout/nav-links";
+import { isDemo } from "@/lib/demo/sessao";
 import { getUsuario } from "@/lib/queries";
 import { iniciais } from "@/lib/utils";
 
@@ -14,6 +15,7 @@ export default async function AppLayout({
 }) {
   const user = await getUsuario();
   if (!user) redirect("/login");
+  const demo = isDemo();
 
   const email = user.email ?? "";
   const nome =
@@ -69,7 +71,24 @@ export default async function AppLayout({
       </header>
 
       <main className="px-space-md pb-28 pt-space-xs lg:ml-64 lg:px-margin lg:pb-space-xl">
-        <div className="mx-auto w-full max-w-[1400px]">{children}</div>
+        <div className="mx-auto w-full max-w-[1400px]">
+          {demo && (
+            <div
+              role="status"
+              className="mt-space-md flex flex-col gap-space-sm rounded-xl bg-primary-fixed px-space-md py-space-sm text-body-sm text-on-primary-fixed sm:flex-row sm:items-center sm:justify-between"
+            >
+              <span>
+                <strong className="font-semibold">Modo demonstração.</strong>{" "}
+                Os dados são fictícios e nenhuma alteração é salva.
+              </span>
+              <LogoutButton
+                texto="Sair da demonstração"
+                className="self-start text-on-primary-fixed sm:self-auto"
+              />
+            </div>
+          )}
+          {children}
+        </div>
       </main>
 
       <BottomNav />

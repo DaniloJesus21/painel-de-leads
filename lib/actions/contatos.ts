@@ -8,9 +8,11 @@ import {
 } from "@/lib/schemas";
 import {
   exigirUsuario,
+  isDemo,
   fail,
   mensagemErro,
   ok,
+  okDemo,
   revalidarTudo,
   type ActionResult,
 } from "./result";
@@ -37,6 +39,7 @@ export async function registrarContato(
 ): Promise<ActionResult> {
   const parsed = contatoSchema.safeParse(input);
   if (!parsed.success) return fail(parsed.error.issues[0].message);
+  if (isDemo()) return okDemo();
   try {
     const { supabase } = await exigirUsuario();
     const { error } = await supabase.from("contatos").insert({
@@ -60,6 +63,7 @@ export async function atualizarContato(
 ): Promise<ActionResult> {
   const parsed = contatoSchema.safeParse(input);
   if (!parsed.success) return fail(parsed.error.issues[0].message);
+  if (isDemo()) return okDemo();
   try {
     const { supabase } = await exigirUsuario();
     const { error } = await supabase
@@ -83,6 +87,7 @@ export async function excluirContato(
   id: string,
   leadId: string,
 ): Promise<ActionResult> {
+  if (isDemo()) return okDemo();
   try {
     const { supabase } = await exigirUsuario();
     const { error } = await supabase.from("contatos").delete().eq("id", id);

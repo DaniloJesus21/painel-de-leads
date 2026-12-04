@@ -23,6 +23,12 @@ export function useAcao() {
           toast(r.error, "erro");
           return;
         }
+        if (r && r.demo) {
+          // Modo demonstração: nada foi gravado, então não há o que recarregar.
+          toast("Modo demonstração: nada foi salvo.", "info");
+          opts.aoSucesso?.(r.data);
+          return;
+        }
         if (opts.sucesso) toast(opts.sucesso);
         opts.aoSucesso?.(r ? r.data : undefined);
         router.refresh();

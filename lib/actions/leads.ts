@@ -18,9 +18,11 @@ import {
 import type { LeadStatus, LeadUpdate } from "@/types/database";
 import {
   exigirUsuario,
+  isDemo,
   fail,
   mensagemErro,
   ok,
+  okDemo,
   revalidarTudo,
   type ActionResult,
 } from "./result";
@@ -30,6 +32,7 @@ export async function criarLead(
 ): Promise<ActionResult<{ id: string }>> {
   const parsed = leadFormSchema.safeParse(input);
   if (!parsed.success) return fail(parsed.error.issues[0].message);
+  if (isDemo()) return okDemo();
   try {
     const { supabase } = await exigirUsuario();
     const status = STATUS_ORDEM.includes(parsed.data.status as LeadStatus)
@@ -54,6 +57,7 @@ export async function atualizarLead(
 ): Promise<ActionResult> {
   const parsed = leadFormSchema.safeParse(input);
   if (!parsed.success) return fail(parsed.error.issues[0].message);
+  if (isDemo()) return okDemo();
   try {
     const { supabase } = await exigirUsuario();
     const { error } = await supabase
@@ -69,6 +73,7 @@ export async function atualizarLead(
 }
 
 export async function excluirLead(id: string): Promise<ActionResult> {
+  if (isDemo()) return okDemo();
   try {
     const { supabase } = await exigirUsuario();
     const { error } = await supabase.from("leads").delete().eq("id", id);
@@ -83,7 +88,7 @@ export async function excluirLead(id: string): Promise<ActionResult> {
 /** Excluir a partir do detalhe: apaga e volta para a lista. */
 export async function excluirLeadERedirecionar(id: string) {
   const r = await excluirLead(id);
-  if (!r.ok) return r;
+  if (!r.ok || r.demo) return r;
   redirect("/leads");
 }
 
@@ -94,6 +99,7 @@ export async function alterarStatus(
 ): Promise<ActionResult> {
   if (!STATUS_ORDEM.includes(status)) return fail("Status inválido.");
   if (status === "fechado") return fail("Informe os dados do fechamento.");
+  if (isDemo()) return okDemo();
   try {
     const { supabase } = await exigirUsuario();
     const { error } = await supabase.from("leads").update({ status }).eq("id", id);
@@ -111,6 +117,7 @@ export async function marcarPropostaEnviada(
 ): Promise<ActionResult> {
   const parsed = propostaSchema.safeParse(input);
   if (!parsed.success) return fail(parsed.error.issues[0].message);
+  if (isDemo()) return okDemo();
   try {
     const { supabase } = await exigirUsuario();
     const update: LeadUpdate = { status: "proposta_enviada" };
@@ -131,6 +138,7 @@ export async function fecharLead(
 ): Promise<ActionResult> {
   const parsed = fechamentoSchema.safeParse(input);
   if (!parsed.success) return fail(parsed.error.issues[0].message);
+  if (isDemo()) return okDemo();
   try {
     const { supabase } = await exigirUsuario();
     const { error } = await supabase
@@ -156,6 +164,7 @@ export async function salvarFinanceiro(
 ): Promise<ActionResult> {
   const parsed = financeiroSchema.safeParse(input);
   if (!parsed.success) return fail(parsed.error.issues[0].message);
+  if (isDemo()) return okDemo();
   try {
     const { supabase } = await exigirUsuario();
     const v = parsed.data;

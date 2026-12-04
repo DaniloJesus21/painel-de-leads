@@ -1,4 +1,5 @@
 import { Lock } from "lucide-react";
+import { DemoButton } from "@/components/layout/demo-button";
 import { Logo } from "@/components/layout/logo";
 import { LoginForm } from "@/components/layout/login-form";
 
@@ -26,6 +27,15 @@ export default function LoginPage() {
         </div>
 
         <LoginForm />
+
+        <div className="relative z-10 mt-space-md flex flex-col gap-space-md">
+          <div className="flex items-center gap-space-sm text-caption text-secondary">
+            <span className="h-px flex-1 bg-surface-container" />
+            ou
+            <span className="h-px flex-1 bg-surface-container" />
+          </div>
+          <DemoButton />
+        </div>
 
         <div className="relative z-10 mt-space-lg flex flex-col items-center gap-2 pt-space-md">
           <div className="h-px w-full bg-surface-container" />

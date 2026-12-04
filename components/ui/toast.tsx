@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, Info } from "lucide-react";
 
-type Tipo = "ok" | "erro";
+type Tipo = "ok" | "erro" | "info";
 type ToastFn = (mensagem: string, tipo?: Tipo) => void;
 
 const ToastContext = React.createContext<ToastFn>(() => {});
@@ -38,10 +38,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             key={item.id}
             className="pointer-events-auto flex items-center gap-2 rounded-xl bg-inverse-surface px-4 py-2.5 text-label-md text-inverse-on-surface shadow-xl"
           >
-            {item.tipo === "ok" ? (
+            {item.tipo === "ok" && (
               <CheckCircle2 size={18} className="text-tertiary-fixed" />
-            ) : (
+            )}
+            {item.tipo === "erro" && (
               <AlertCircle size={18} className="text-error-container" />
+            )}
+            {item.tipo === "info" && (
+              <Info size={18} className="text-primary-fixed-dim" />
             )}
             {item.mensagem}
           </div>

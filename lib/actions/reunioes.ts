@@ -9,9 +9,11 @@ import {
 import type { ReuniaoStatus } from "@/types/database";
 import {
   exigirUsuario,
+  isDemo,
   fail,
   mensagemErro,
   ok,
+  okDemo,
   revalidarTudo,
   type ActionResult,
 } from "./result";
@@ -21,6 +23,7 @@ export async function agendarReuniao(
 ): Promise<ActionResult> {
   const parsed = reuniaoSchema.safeParse(input);
   if (!parsed.success) return fail(parsed.error.issues[0].message);
+  if (isDemo()) return okDemo();
   try {
     const { supabase } = await exigirUsuario();
     const v = parsed.data;
@@ -46,6 +49,7 @@ export async function atualizarReuniao(
 ): Promise<ActionResult> {
   const parsed = reuniaoSchema.safeParse(input);
   if (!parsed.success) return fail(parsed.error.issues[0].message);
+  if (isDemo()) return okDemo();
   try {
     const { supabase } = await exigirUsuario();
     const v = parsed.data;
@@ -71,6 +75,7 @@ export async function alterarStatusReuniao(
   id: string,
   status: ReuniaoStatus,
 ): Promise<ActionResult> {
+  if (isDemo()) return okDemo();
   try {
     const { supabase } = await exigirUsuario();
     const { error } = await supabase
@@ -86,6 +91,7 @@ export async function alterarStatusReuniao(
 }
 
 export async function excluirReuniao(id: string): Promise<ActionResult> {
+  if (isDemo()) return okDemo();
   try {
     const { supabase } = await exigirUsuario();
     const { error } = await supabase.from("reunioes").delete().eq("id", id);
