@@ -132,12 +132,15 @@ export default async function LeadDetalhePage({
     <div className="flex flex-col gap-space-lg pb-space-xl">
       {/* Breadcrumb */}
       <div className="flex flex-wrap items-center justify-between gap-2 pt-space-sm">
-        <nav className="flex min-w-0 items-center gap-space-xs text-label-md text-secondary">
+        <nav
+          aria-label="Trilha de navegação"
+          className="flex min-w-0 items-center gap-space-xs text-label-md text-secondary"
+        >
           <Link href="/leads" className="transition-colors hover:text-primary">
             Leads
           </Link>
-          <ChevronRight size={14} className="shrink-0 text-outline-variant" />
-          <span className="truncate font-semibold text-on-surface">{lead.nome}</span>
+          <ChevronRight size={14} aria-hidden className="shrink-0 text-outline-variant" />
+          <span aria-current="page" className="truncate font-semibold text-on-surface">{lead.nome}</span>
         </nav>
         <span className="flex items-center gap-1 text-caption text-secondary">
           <History size={14} />

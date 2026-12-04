@@ -25,8 +25,10 @@ export function ReuniaoLinha({
   return (
     <li
       className={cn(
-        "relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-md shadow-sm transition-shadow hover:shadow-md",
-        inativa && "opacity-70",
+        "relative overflow-hidden rounded-xl p-space-md transition-shadow",
+        inativa
+          ? "bg-surface-container-low"
+          : "bg-surface-container-lowest shadow-sm hover:shadow-md",
       )}
     >
       {destaque && <div className="absolute inset-y-0 left-0 w-1.5 bg-amber-500" />}

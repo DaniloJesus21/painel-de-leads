@@ -173,9 +173,9 @@ export default async function AgendaPage({
           <div className="flex flex-col gap-space-lg">
             {agrupar(proximas).map(([dia, lista]) => (
               <div key={dia} className="flex flex-col gap-space-sm">
-                <h3 className="text-label-sm uppercase tracking-wider text-secondary">
+                <h2 className="text-label-sm uppercase tracking-wider text-secondary">
                   {rotuloDia(lista[0].data_hora)} · {formatData(dia).slice(0, 5)}
-                </h3>
+                </h2>
                 <ul className="flex flex-col gap-space-sm">
                   {lista.map((r) => (
                     <ReuniaoLinha key={r.id} reuniao={r} />

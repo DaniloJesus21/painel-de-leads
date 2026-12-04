@@ -1,5 +1,45 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+/**
+ * O tailwind-merge precisa conhecer os tokens personalizados do tailwind.config.ts.
+ * Sem isso, `text-label-md` (tamanho) é tratado como cor e apaga `text-on-primary`,
+ * e espaçamentos como `px-space-md` não substituem `px-4`.
+ */
+const twMerge = extendTailwindMerge({
+  extend: {
+    theme: {
+      spacing: [
+        "space-xs",
+        "space-sm",
+        "space-md",
+        "space-lg",
+        "space-xl",
+        "gutter",
+        "gutter-mobile",
+        "margin",
+        "margin-mobile",
+      ],
+    },
+    classGroups: {
+      "font-size": [
+        {
+          text: [
+            "caption",
+            "body-sm",
+            "body-md",
+            "body-lg",
+            "label-sm",
+            "label-md",
+            "headline-md",
+            "headline-lg",
+            "headline-xl",
+          ],
+        },
+      ],
+    },
+  },
+});
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));

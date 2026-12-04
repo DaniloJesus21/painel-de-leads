@@ -34,14 +34,17 @@ export const STATUS_LABEL: Record<LeadStatus, string> = {
   perdido: "Perdido",
 };
 
-/** Cor base (hex) e cor do texto de cada status — chips com fundo a 12%. */
+/**
+ * Cor base (hex) e cor do texto de cada status — chips com fundo a 12%.
+ * O texto precisa de contraste >= 4.5:1 (WCAG AA) sobre esse fundo.
+ */
 export const STATUS_COR: Record<LeadStatus, { base: string; texto: string }> = {
   nao_contatado: { base: "#64748B", texto: "#475569" },
-  contatado: { base: "#3B82F6", texto: "#2563EB" },
-  reuniao_marcada: { base: "#8B5CF6", texto: "#7C3AED" },
-  proposta_enviada: { base: "#F59E0B", texto: "#D97706" },
-  fechado: { base: "#10B981", texto: "#059669" },
-  perdido: { base: "#EF4444", texto: "#DC2626" },
+  contatado: { base: "#3B82F6", texto: "#1D4ED8" },
+  reuniao_marcada: { base: "#8B5CF6", texto: "#6D28D9" },
+  proposta_enviada: { base: "#F59E0B", texto: "#92400E" },
+  fechado: { base: "#10B981", texto: "#047857" },
+  perdido: { base: "#EF4444", texto: "#B91C1C" },
 };
 
 export const CANAL_LABEL: Record<ContatoCanal, string> = {

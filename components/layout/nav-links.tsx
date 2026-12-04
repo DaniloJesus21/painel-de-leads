@@ -19,7 +19,7 @@ function ativo(pathname: string, href: string) {
 export function SidebarLinks() {
   const pathname = usePathname();
   return (
-    <nav className="mt-space-md flex flex-col gap-space-xs px-space-sm">
+    <nav aria-label="Menu principal" className="mt-space-md flex flex-col gap-space-xs px-space-sm">
       {ITENS.map(({ href, label, icon: Icon }) => {
         const on = ativo(pathname, href);
         return (
@@ -46,7 +46,9 @@ export function SidebarLinks() {
 export function BottomNav() {
   const pathname = usePathname();
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 flex border-t border-outline-variant/30 bg-surface-container-lowest/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+    <nav
+      aria-label="Menu principal"
+      className="fixed inset-x-0 bottom-0 z-40 flex border-t border-outline-variant/30 bg-surface-container-lowest/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
       {ITENS.map(({ href, label, icon: Icon }) => {
         const on = ativo(pathname, href);
         return (

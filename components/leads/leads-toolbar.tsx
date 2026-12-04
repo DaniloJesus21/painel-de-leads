@@ -21,7 +21,7 @@ function Chip({
       href={href}
       replace
       scroll={false}
-      aria-pressed={ativo}
+      aria-current={ativo ? "true" : undefined}
       className={cn(
         "whitespace-nowrap rounded-full px-space-md py-1 text-label-sm font-medium transition-colors",
         ativo

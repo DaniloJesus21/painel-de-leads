@@ -35,10 +35,7 @@ export function ReuniaoItem({ reuniao }: { reuniao: Reuniao }) {
   const inativa = reuniao.status !== "agendada";
   return (
     <li
-      className={cn(
-        "rounded-xl bg-surface-container-low p-space-md",
-        inativa && "opacity-75",
-      )}
+      className="rounded-xl bg-surface-container-low p-space-md"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">

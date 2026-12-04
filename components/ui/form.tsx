@@ -75,8 +75,9 @@ export function Switch({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={cn(
-        "relative h-6 w-11 shrink-0 rounded-full transition-colors",
-        checked ? "bg-primary-container" : "bg-outline-variant",
+        "relative h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:ring-offset-2",
+        // Trilho desligado com contraste >= 3:1 sobre o fundo (WCAG 1.4.11).
+        checked ? "bg-primary-container" : "bg-outline",
       )}
     >
       <span

@@ -7,6 +7,7 @@ export default function LeadNaoEncontrado() {
     <div className="pt-space-xl">
       <EmptyState
         icon={<SearchX size={22} />}
+        titleAs="h1"
         title="Lead não encontrado"
         description="Ele pode ter sido excluído."
         action={

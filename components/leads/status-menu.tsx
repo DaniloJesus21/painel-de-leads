@@ -259,9 +259,10 @@ export function StatusMenu({
         disabled={pendente}
         aria-haspopup="menu"
         aria-expanded={aberto}
+        aria-label={`Status: ${STATUS_LABEL[status]}. Alterar status`}
         style={statusStyle(status)}
         className={cn(
-          "inline-flex items-center gap-1 whitespace-nowrap rounded-full font-medium transition-opacity hover:opacity-80 disabled:opacity-60",
+          "inline-flex items-center gap-1 whitespace-nowrap rounded-full font-medium transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-1 disabled:opacity-60",
           grande ? "px-3 py-1 text-label-md" : "px-2.5 py-0.5 text-label-sm",
         )}
       >
@@ -281,7 +282,8 @@ export function StatusMenu({
               <button
                 key={s}
                 type="button"
-                role="menuitem"
+                role="menuitemradio"
+                aria-checked={s === status}
                 onClick={(e) => {
                   e.stopPropagation();
                   escolher(s);

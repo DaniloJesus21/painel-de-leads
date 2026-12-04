@@ -5,7 +5,7 @@ import { LoginForm } from "@/components/layout/login-form";
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center p-space-lg">
+    <main className="flex min-h-screen items-center justify-center p-space-lg">
       <div className="relative w-full max-w-md overflow-hidden rounded-xl bg-surface-container-lowest p-space-lg shadow-sm sm:p-space-xl">
         <div className="pointer-events-none absolute -right-24 -top-24 h-48 w-48 rounded-full bg-primary-fixed/30 blur-2xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-24 h-48 w-48 rounded-full bg-secondary-container/40 blur-2xl" />
@@ -45,6 +45,6 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
